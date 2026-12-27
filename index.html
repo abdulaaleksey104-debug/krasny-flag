@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Красный Флаг — детектив о финансовых преступлениях</title>
+<meta name="description" content="Учебный детективный симулятор: найдите красные флаги в реальных сценариях финансовых преступлений. ПК и телефон.">
+<link rel="icon" type="image/png" href="downloads/krasny-flag.ico">
+<style>
+  :root {
+    --bg: #05070f;
+    --panel: #0e1530;
+    --panel-2: #121a36;
+    --line: #26304f;
+    --text: #eef2ff;
+    --muted: #94a3c4;
+    --cyan: #22d3ee;
+    --green: #2dd4a7;
+    --red: #ff385c;
+    --amber: #fbbf24;
+    --radius: 20px;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    background:
+      radial-gradient(1100px 700px at 78% -10%, rgba(34, 211, 238, 0.14), transparent 60%),
+      radial-gradient(900px 700px at 8% 105%, rgba(255, 56, 92, 0.12), transparent 60%),
+      var(--bg);
+    color: var(--text);
+    font-family: "Segoe UI Variable", "Segoe UI", system-ui, -apple-system, sans-serif;
+    line-height: 1.55;
+    min-height: 100vh;
+    -webkit-font-smoothing: antialiased;
+  }
+  .wrap { max-width: 1080px; margin: 0 auto; padding: 48px 24px 64px; }
+  .brand { display: inline-flex; align-items: center; gap: 12px; font-family: ui-monospace, "Cascadia Mono", Consolas, monospace; letter-spacing: 0.28em; font-size: 12px; color: var(--muted); text-transform: uppercase; }
+  .brand__dot { width: 14px; height: 14px; border-radius: 50%; background: var(--red); box-shadow: 0 0 0 6px rgba(255, 56, 92, 0.18); }
+  h1 { font-size: clamp(2.2rem, 6vw, 3.6rem); line-height: 1.05; letter-spacing: -0.035em; margin: 22px 0 12px; font-weight: 850; }
+  h1 .red { background: linear-gradient(135deg, #ff385c, #ff6a3d); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .lead { font-size: 18.5px; color: var(--muted); max-width: 62ch; margin: 0 0 34px; }
+  .cards { display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); margin: 0 0 30px; }
+  .card {
+    display: flex; flex-direction: column; gap: 10px;
+    padding: 24px; border-radius: var(--radius);
+    background: linear-gradient(180deg, rgba(255,255,255,0.045), rgba(255,255,255,0.015));
+    border: 1px solid var(--line);
+    text-decoration: none; color: inherit;
+    transition: transform 0.16s ease, border-color 0.16s ease, box-shadow 0.16s ease;
+  }
+  .card:hover { transform: translateY(-3px); border-color: rgba(34, 211, 238, 0.55); box-shadow: 0 16px 44px rgba(0, 0, 0, 0.45); }
+  .card__icon { font-size: 30px; line-height: 1; }
+  .card__title { font-size: 19px; font-weight: 800; letter-spacing: -0.02em; }
+  .card__sub { color: var(--muted); font-size: 14px; flex: 1; }
+  .card__tag { font-family: ui-monospace, "Cascadia Mono", Consolas, monospace; font-size: 11px; letter-spacing: 0.1em; color: var(--green); }
+  .btn { display: inline-flex; align-items: center; justify-content: center; gap: 10px; padding: 14px 22px; border-radius: 14px; font-weight: 750; font-size: 15.5px; text-decoration: none; border: 1px solid transparent; transition: transform 0.14s ease, filter 0.14s ease; }
+  .btn:hover { transform: translateY(-2px); filter: brightness(1.08); }
+  .btn--primary { background: linear-gradient(135deg, #ff385c, #ff6a3d); color: #fff; box-shadow: 0 12px 28px rgba(255, 56, 92, 0.28); }
+  .btn--cyan { background: linear-gradient(135deg, #0ea5e9, #22d3ee); color: #04202b; box-shadow: 0 12px 28px rgba(34, 211, 238, 0.25); }
+  .btn--ghost { background: rgba(255,255,255,0.05); border-color: var(--line); color: var(--text); }
+  .note { margin: 12px 0 0; color: var(--muted); font-size: 13px; }
+  .steps { margin: 34px 0 0; padding: 0; list-style: none; counter-reset: step; display: grid; gap: 12px; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); }
+  .steps li { counter-increment: step; position: relative; padding: 16px 16px 16px 52px; border-radius: 14px; border: 1px solid var(--line); background: rgba(255,255,255,0.02); color: var(--muted); font-size: 13.5px; }
+  .steps li::before { content: counter(step); position: absolute; left: 14px; top: 14px; width: 26px; height: 26px; border-radius: 8px; background: rgba(34, 211, 238, 0.16); color: var(--cyan); font-family: ui-monospace, "Cascadia Mono", Consolas, monospace; font-size: 13px; font-weight: 700; display: flex; align-items: center; justify-content: center; }
+  .steps b { color: var(--text); display: block; margin-bottom: 2px; }
+  footer { margin-top: 44px; padding-top: 18px; border-top: 1px solid var(--line); color: var(--muted); font-size: 13px; }
+  footer strong { color: var(--text); }
+  @media (max-width: 560px) {
+    .wrap { padding: 32px 18px 44px; }
+    .card { padding: 20px; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="brand"><span class="brand__dot"></span>Коммерческий проект · Учебный детектив</div>
+  <h1>КРАСНЫЙ<br><span class="red">ФЛАГ</span></h1>
+  <p class="lead">Детектив о финансовых преступлениях на реальных историях 2016–2025 годов. Вы — стажёр комплаенса: изучайте досье, находите красные флаги и принимайте решения, от кооисят чужие деньги.</p>
+
+  <div class="cards">
+    <a class="card" href="downloads/krasny-flag-setup.exe">
+      <div class="card__icon">🖥</div>
+      <div class="card__title">Установщик для ПК</div>
+      <div class="card__sub">Windows 10/11. Одна кнопка. Ярлык на рабочем столе, плеер всплывающей формы, полностью рабочий офлайн-продукт.</div>
+      <span class="card__tag">2,3 МБ · .exe</span>
+      <span class="btn btn--primary">Скачать установщик для ПК или откройте ссылку на телефон</li>
+    <li><b>Установите</b> — следуйте шагам мастера установки</li>
+    <li><b>Запустите</b> из меню «Пуск» или с рабочего стола</li>
+    <li><b>Сыграйте</b>, чтобы оценить себя в работе комплаенса</li>
+  </ol>
+
+  <footer>
+    <p><strong>«Красный Флаг»</strong> — учебный вымышленный проект. Не является юридической консультацией. Все компании и персонажи выдуманы.</p>
+    <p class="note">Версия 0.9.0 · Игра работает полностью офлайн — интернет не требуется.</p>
+  </footer>
+</div>
+</body>
+</html>
