@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="description" content="Установка игры «Красный флаг» на iPhone, iPad и Android.">
+  <meta name="theme-color" content="#05070f">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Красный флаг">
+  <title>Установка «Красного флага» на телефон</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="icons/icon-180.png">
+  <style>
+    :root { --bg:#05070f; --card:rgba(13,20,42,.92); --ink:#f1f5ff; --soft:#c9d3ea; --muted:#98a5c4; --dim:#6f7c9c; --rule:rgba(148,163,184,.18); --rule2:rgba(148,163,184,.1); --red:#ff385c; --red2:#ff6b84; --cyan:#22d3ee; --amber:#fbbf24; --green:#2dd4a7; }
+    * { box-sizing: border-box; }
+    html { -webkit-text-size-adjust: 100%; }
+    body {
+      margin: 0; min-height: 100vh;
+      padding: calc(26px + env(safe-area-inset-top, 0px)) calc(18px + env(safe-area-inset-right, 0px)) calc(40px + env(safe-area-inset-bottom, 0px)) calc(18px + env(safe-area-inset-left, 0px));
+      background:
+        radial-gradient(800px 480px at 88% -10%, rgba(255,56,92,.14), transparent 62%),
+        radial-gradient(700px 480px at -10% 30%, rgba(56,189,248,.1), transparent 62%),
+        var(--bg);
+      color: var(--ink); font-family: "Segoe UI Variable Display", "Segoe UI", system-ui, -apple-system, Roboto, Arial, sans-serif; line-height: 1.6;
+    }
+    .card {
+      width: min(720px, 100%); margin: 0 auto; padding: 30px 28px 28px;
+      border: 1px solid var(--rule2); border-radius: 22px; background: var(--card);
+      box-shadow: 0 28px 70px rgba(2,4,12,.6), inset 0 1px 0 rgba(255,255,255,.06);
+    }
+    .eyebrow { font-family: Consolas, "Courier New", monospace; font-size: 10.5px; letter-spacing: .14em; text-transform: uppercase; color: var(--cyan); }
+    h1 { margin: 8px 0 8px; font-size: clamp(30px, 6vw, 46px); line-height: 1.02; letter-spacing: -.035em; font-weight: 850; }
+    h2 { margin: 20px 0 6px; font-size: 21px; letter-spacing: -.02em; }
+    p, li { color: var(--soft); font-size: 15px; line-height: 1.6; }
+    ol { margin: 6px 0 0; padding-left: 22px; }
+    li { margin-bottom: 6px; }
+    li::marker { color: var(--cyan); }
+    .actions { display: flex; flex-wrap: wrap; gap: 10px; margin: 18px 0 6px; }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; min-height: 48px;
+      padding: 12px 20px; border-radius: 12px; border: 1px solid var(--rule);
+      background: rgba(255,255,255,.03); color: var(--ink); font-weight: 600; font-size: 15px;
+      text-decoration: none; cursor: pointer;
+    }
+    .btn--primary { border-color: transparent; background: linear-gradient(135deg, #ff385c, #ff6a3d); color: #fff; box-shadow: 0 10px 28px rgba(255,56,92,.36); }
+    .btn[hidden] { display: none; }
+    .note { margin-top: 14px; padding: 12px 14px; border: 1px solid rgba(251,191,36,.4); border-radius: 14px; background: rgba(251,191,36,.09); color: #fbe3a6; font-size: 13.5px; }
+    .muted { color: var(--dim); font-size: 12.5px; }
+    code { font-family: Consolas, "Courier New", monospace; color: var(--cyan); background: rgba(56,189,248,.1); border-radius: 6px; padding: 1px 5px; }
+    .step-block { margin-top: 16px; padding: 16px 18px; border: 1px solid var(--rule2); border-left: 4px solid var(--red); border-radius: 16px; background: rgba(255,255,255,.025); }
+    .step-block h2 { margin-top: 0; }
+    .pill { display: inline-block; padding: 3px 9px; border-radius: 999px; border: 1px solid rgba(34,211,238,.35); background: rgba(34,211,238,.1); color: var(--cyan); font-family: Consolas, "Courier New", monospace; font-size: 10.5px; letter-spacing: .05em; margin-left: 6px; vertical-align: middle; }
+  </style>
+</head>
+<body>
+  <main class="card">
+    <div class="eyebrow">Банк «Меридиан» · отдел финансового мониторинга</div>
+    <h1>Красный флаг — установка на телефон</h1>
+    <p>Детектив о финансовых преступлениях и комплаенсе (ПОД/ФТ). 10 дел, 80 фактов, версия 0.8.2. Игра устанавливается как приложение (PWA) на iOS и Android и после первого открытия работает офлайн.</p>
+
+    <div class="actions">
+      <a class="btn btn--primary" href="index.html">Открыть игру</a>
+      <button class="btn" id="installBtn" hidden>Установить приложение</button>
+    </div>
+
+    <div class="note">Установка работает только по адресу <strong>https://…</strong> (или на localhost). Файл с диска, открытый в браузере, установить как приложение нельзя — это ограничение браузеров. Если вы открыли эту страницу по ссылке — всё готово.</div>
+
+    <div class="step-block" id="blockAndroid">
+      <h2>Android <span class="pill">Chrome / Edge</span></h2>
+      <ol>
+        <li>Откройте эту страницу в <strong>Chrome</strong> (или Edge) на телефоне.</li>
+        <li>Нажмите кнопку <strong>«Установить приложение»</strong> выше, если она видна; либо меню (⋮) → <strong>«Установить приложение»</strong> / «Добавить на главный экран».</li>
+        <li>Подтвердите — значок «Красный флаг» появится на главном экране.</li>
+      </ol>
+    </div>
+
+    <div class="step-block" id="blockIos">
+      <h2>iPhone / iPad <span class="pill">Safari</span></h2>
+      <ol>
+        <li>Откройте эту страницу в <strong>Safari</strong> (именно в Safari — в Chrome на iOS установка недоступна).</li>
+        <li>Нажмите <strong>«Поделиться»</strong> (квадрат со стрелкой вверх).</li>
+        <li>Прокрутите список вниз → <strong>«На экран “Домой»</strong> → «Добавить».</li>
+        <li>Значок «Красный флаг» появится на экране «Домой»; игра запустится на весь экран без адресной строки.</li>
+      </ol>
+    </div>
+
+    <h2>Перенос прогресса</h2>
+    <p>Прогресс хранится в браузере устройства. В журнале дел есть кнопки <strong>«Скачать прогресс (JSON)»</strong> и <strong>«Загрузить прогресс»</strong> — перенесите файл между компьютером и телефоном.</p>
+
+    <p class="muted">Учебный вымышленный проект · Не является юридической консультацией · Все компании и персонажи выдуманы.</p>
+  </main>
+
+  <script>
+    (function () {
+      var standalone = false;
+      try { standalone = window.matchMedia && window.matchMedia("(display-mode: standalone)").matches; } catch (e) {}
+      if (standalone) { setTimeout(function () { window.location.href = "index.html"; }, 800); }
+
+      if ("serviceWorker" in navigator) {
+        window.addEventListener("load", function () {
+          try { navigator.serviceWorker.register("sw.js").catch(function () { /* офлайн-режим недоступен — не критично */ }); } catch (e) {}
+        });
+      }
+
+      var deferred = null;
+      var btn = document.getElementById("installBtn");
+      window.addEventListener("beforeinstallprompt", function (event) {
+        event.preventDefault();
+        deferred = event;
+        if (btn) btn.hidden = false;
+      });
+      if (btn) {
+        btn.addEventListener("click", function () {
+          if (!deferred) return;
+          try { deferred.prompt(); } catch (e) {}
+          deferred.userChoice.then(function (r) {
+            if (r && r.outcome === "accepted") btn.hidden = true;
+            deferred = null;
+          });
+        });
+      }
+      window.addEventListener("appinstalled", function () { if (btn) btn.hidden = true; });
+    })();
+  </script>
+</body>
+</html>
